@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hilkiah Ahouansou — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:          #0e1a14;
+    --bg2:         #111f18;
+    --bg3:         #162419;
+    --accent:      #6dbf82;
+    --accent-dim:  #3d7a50;
+    --glow-rgb:    61,122,80;
+    --text:        #f0ebe0;
+    --text-dim:    #7d9e87;
+    --text-faint:  #3d5c47;
+    --border:      rgba(109,191,130,0.10);
+    --tag-bg:      rgba(109,191,130,0.09);
+    --tag-border:  rgba(109,191,130,0.20);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .glow {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,122,80,0.09) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  .shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  nav {
+    width: 290px;
+    flex-shrink: 0;
+    padding: 100px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .nav-top h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .nav-top h2 {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--accent);
+    margin-top: 8px;
+    font-family: 'Fira Code', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-top p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 14px;
+    line-height: 1.6;
+    max-width: 230px;
+  }
+
+  .nav-links {
+    list-style: none;
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-faint);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 0;
+    transition: color 0.2s;
+  }
+
+  .nav-links a::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--text-faint);
+    transition: width 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--text); }
+
+  .nav-links a:hover::before,
+  .nav-links a.active::before {
+    width: 48px;
+    background: var(--accent);
+  }
+
+  .socials {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .socials a {
+    color: var(--text-faint);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+
+  .socials a:hover { color: var(--accent); }
+
+  main {
+    flex: 1;
+    padding: 100px 0 100px 60px;
+  }
+
+  section { margin-bottom: 110px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'Fira Code', monospace;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  #about p {
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    max-width: 560px;
+  }
+
+  #about p em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0 24px;
+    padding: 20px 20px 20px 0;
+    border-radius: 8px;
+    transition: background 0.2s, padding 0.2s;
+    cursor: default;
+  }
+
+  .exp-item:hover {
+    background: var(--bg3);
+    padding-left: 20px;
+    margin-left: -20px;
+  }
+
+  .exp-date {
+    font-size: 11px;
+    font-family: 'Fira Code', monospace;
+    color: var(--text-faint);
+    padding-top: 4px;
+    white-space: nowrap;
+  }
+
+  .exp-body h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-body h3 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .exp-body p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .exp-body ul {
+    list-style: none;
+    margin-bottom: 12px;
+  }
+
+  .exp-body ul li {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    padding: 2px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .exp-body ul li::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 10px;
+    position: absolute;
+    left: 0;
+    top: 4px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    font-size: 11px;
+    font-family: 'Fira Code', monospace;
+    color: var(--accent);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px;
+    margin-bottom: 16px;
+    background: var(--bg2);
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent-dim);
+    background: var(--bg3);
+    transform: translateY(-2px);
+  }
+
+  .project-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .project-icon {
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .project-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .project-card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-group h4 {
+    font-size: 11px;
+    font-family: 'Fira Code', monospace;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .skill-group ul { list-style: none; }
+
+  .skill-group li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-group li::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  .award-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .award-badge span {
+    color: var(--accent);
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+  }
+
+  footer {
+    font-size: 12px;
+    color: var(--text-faint);
+    font-family: 'Fira Code', monospace;
+    margin-top: 60px;
+    padding: 24px 0 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-dim); border-radius: 4px; }
+
+  @media (max-width: 768px) {
+    .shell { flex-direction: column; padding: 0 24px; }
+    nav { position: static; height: auto; width: 100%; padding: 60px 0 40px; }
+    main { padding: 40px 0 80px; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-date { margin-bottom: 4px; }
+    .glow { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" id="glow"></div>
+
+<div class="shell">
+
+  <nav>
+    <div class="nav-top">
+      <h1>Hilkiah<br>Ahouansou</h1>
+      <h2>Software Developer</h2>
+      <p>Backend engineer and full-stack developer building purposeful software across web and mobile. Currently based in Accra, Ghana.</p>
+      <ul class="nav-links">
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#awards">Awards</a></li>
+      </ul>
+    </div>
+    <div class="socials">
+      <a href="mailto:ahouansoujabez@gmail.com">Email</a>
+      <a href="tel:+233533182418">Phone</a>
+      <a href="https://github.com/Kyle-Hilkiah" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/hilkiah-jabez-ahouansou/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="about">
+      <div class="section-label">About</div>
+      <p>
+        I'm a software developer with a BSc in Information Technology from <em>Academic City University College</em>, Accra. I enjoy building systems that are reliable, practical, and easy to use — from RESTful APIs and full-stack web apps to mobile applications.
+      </p>
+      <p>
+        My background spans <em>backend engineering</em>, teaching programming, and web development across Ghana and Benin. I'm currently an intern at Busmate, where I work on FastAPI services that power real-time bus scheduling for commuters.
+      </p>
+      <p>
+        Outside code, I'm drawn to football tactics, personal growth books, and volunteering — including visits to children's cancer wards and diabetes awareness outreach with the <em>Academic City Leo Club</em>.
+      </p>
+    </section>
+
+    <section id="experience">
+      <div class="section-label">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-date">Aug 2025 — Present</div>
+        <div class="exp-body">
+          <h3>Backend Engineering Intern · <em>Busmate</em></h3>
+          <ul>
+            <li>Implemented RESTful API endpoints using FastAPI for buses, companies, and schedules.</li>
+            <li>Populated a local SQLite database to support feature development and testing.</li>
+            <li>Built an OTP authentication system using Africa's Talking API.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Africa's Talking</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">July 2025 — Aug 2025</div>
+        <div class="exp-body">
+          <h3>Python Instructor · <em>Nyansapo Institute</em></h3>
+          <ul>
+            <li>Led daily Python programming lessons for high school students with hands-on exercises.</li>
+            <li>Monitored progress, graded assignments, and provided individualized student support.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Teaching</span>
+            <span class="tag">Curriculum delivery</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">July 2024 — Sept 2024</div>
+        <div class="exp-body">
+          <h3>Teaching Assistant · <em>Nyansapo Institute</em></h3>
+          <ul>
+            <li>Assisted in teaching Python and Bash Scripting to high-school learners.</li>
+            <li>Collaborated on STEM subjects including AR/VR, 3D Design and Printing.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Bash</span>
+            <span class="tag">AR/VR</span>
+            <span class="tag">STEM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jan 2021 — Aug 2021</div>
+        <div class="exp-body">
+          <h3>Web Developer · <em>Innova</em></h3>
+          <ul>
+            <li>Built a full-stack web app in JavaScript and PHP to publish company projects and updates.</li>
+            <li>Designed the database at conceptual, logical, and physical levels using MySQL.</li>
+            <li>Implemented a commenting and nested-reply system for article interactions.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Full-stack</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">July 2023 — Sept 2023</div>
+        <div class="exp-body">
+          <h3>Learner · <em>Rhema Engineering</em></h3>
+          <ul>
+            <li>Gained practical experience in solar energy systems — sizing panels based on inverter, battery, and energy requirements.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Solar energy</span>
+            <span class="tag">Electrical systems</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">Projects</div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">◈</div>
+        </div>
+        <h3>Web & Mobile Gym Management System</h3>
+        <p>
+          Designed and developed a full system to manage gym members, trainers, equipment, and membership plans — including real-time QR code-based check-in. Built collaboratively in a 3-person team using PHP for the web interface and Java for Android, with MySQL as the shared database.
+        </p>
+        <div class="tags">
+          <span class="tag">PHP</span>
+          <span class="tag">Java</span>
+          <span class="tag">Android</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">QR code</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">⬡</div>
+        </div>
+        <h3>Company Portal — Innova</h3>
+        <p>
+          Full-stack web application built with JavaScript and PHP to publish company projects and updates. Featured a user-facing commenting system with support for nested replies, designed from the ground up with a properly modelled MySQL database.
+        </p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">ER diagrams</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">◎</div>
+          <div>
+            <a href="https://www.usebusmate.com/" target="_blank" rel="noopener" style="color: var(--text-faint); text-decoration: none; font-size: 12px; font-family: 'Fira Code', monospace; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-faint)'">usebusmate.com ↗</a>
+          </div>
+        </div>
+        <h3>Busmate API</h3>
+        <p>
+          RESTful backend services for a bus scheduling platform, built with FastAPI and SQLite. Includes OTP-based user authentication via Africa's Talking API, and endpoints for managing buses, companies, and schedules.
+        </p>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">OTP / Auth</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-label">Skills</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <ul>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>PHP</li>
+            <li>Java</li>
+            <li>SQL</li>
+            <li>C / C++</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Backend</h4>
+          <ul>
+            <li>FastAPI</li>
+            <li>REST APIs</li>
+            <li>MySQL</li>
+            <li>SQLite</li>
+            <li>Postman</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Frontend</h4>
+          <ul>
+            <li>React</li>
+            <li>JavaScript</li>
+            <li>PHP (web)</li>
+            <li>HTML / CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Tools & Env</h4>
+          <ul>
+            <li>Git / GitHub</li>
+            <li>Linux (Ubuntu)</li>
+            <li>VS Code</li>
+            <li>Android Studio</li>
+            <li>IntelliJ IDEA</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="section-label">Awards & Education</div>
+
+      <div class="award-badge">
+        ⭐ <span>2025</span> Rising Star Award — Academic City University College
+      </div>
+
+      <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 20px;">
+        <div class="exp-item" style="margin-bottom: 0;">
+          <div class="exp-date">2022 — 2025</div>
+          <div class="exp-body">
+            <h3>BSc Information Technology · <em>Academic City University College</em></h3>
+            <p style="margin-top: 4px;">Accra, Ghana</p>
+          </div>
+        </div>
+        <div class="exp-item" style="margin-bottom: 0;">
+          <div class="exp-date">2018 — 2021</div>
+          <div class="exp-body">
+            <h3>BSc Computer Systems & Software · <em>African University of Technology and Management</em></h3>
+            <p style="margin-top: 4px;">Cotonou, Benin</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Hilkiah Jabez Ahouansou · Accra, Ghana · <a href="mailto:ahouansoujabez@gmail.com">ahouansoujabez@gmail.com</a></p>
+      <p>Designed & built by Hilkiah Ahouansou. Inspired by <a href="https://brittanychiang.com" target="_blank" rel="noopener">Brittany Chiang's portfolio</a> — view her <a href="https://github.com/bchiang7/v4" target="_blank" rel="noopener">source on GitHub</a>.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
