@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hilkiah Ahouansou · Backend and mobile developer</title>
+<meta name="claude:search" content="Developer portfolio of Hilkiah Ahouansou, a backend and mobile developer in Accra, Ghana who also security-tests software. Dark page with a lime accent showing two projects, Tele Cloud (Android backup app) and ACity Gym (gym management system), using real screenshots. Also a CV link and contact email.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Backend and mobile developer in Accra, Ghana. APIs in FastAPI, Android apps in Kotlin, and security and load testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--surface:#0e1014;--line:#1e222a;--text:#f3f3f0;--muted:#a3a9b4;--lime:#d4ff3a;--ink:#0a0b0e;--pad:clamp(22px,4.5vw,56px);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;height:auto}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+svg.i{width:16px;height:16px;flex:none}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,8,10,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.01em;min-height:44px}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:.92rem;letter-spacing:-.03em}
+.links{display:flex;align-items:center;gap:4px}
+.links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;transition:color .15s,background .15s}
+.links a:hover{color:var(--text)}
+.links a.cta{background:var(--lime);color:var(--ink);font-weight:600;margin-left:6px}
+.links a.cta:hover{background:#e2ff6e;color:var(--ink)}
+
+.hero{padding-top:clamp(48px,9vw,112px);padding-bottom:clamp(48px,7vw,88px)}
+.role{margin:0 0 22px;color:var(--muted);font-size:clamp(.95rem,2vw,1.05rem)}
+h1{margin:0;font-weight:800;letter-spacing:-.04em;word-spacing:.08em;line-height:1.02;font-size:clamp(2.4rem,10.4vw,6.75rem);text-wrap:balance}
+h1 em{font-style:normal;color:var(--lime)}
+.lede{max-width:33em;margin:clamp(22px,3vw,34px) 0 0;color:var(--muted);font-size:clamp(1.05rem,2.3vw,1.35rem);line-height:1.55}
+
+.work{display:grid;gap:24px;padding-bottom:clamp(64px,9vw,112px)}
+.card{background-color:var(--surface);background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:clamp(22px,3vw,30px);padding:var(--pad);overflow:hidden}
+.split{display:grid;gap:clamp(28px,5vw,44px);align-items:center}
+.card p.kind{margin:0 0 14px;color:var(--lime);font-weight:600;font-size:.95rem}
+h2{margin:0 0 16px;font-weight:800;letter-spacing:-.045em;line-height:1;font-size:clamp(2.2rem,6vw,3.6rem)}
+.card p{margin:0;color:var(--muted);max-width:36em}
+.facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;color:var(--muted);max-width:36em}
+.facts li{position:relative;padding-left:20px}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--lime)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid #2a2f39;border-radius:999px;padding:6px 14px;font-size:.9rem;color:#d6d9df}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:26px;padding:0 22px;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#e2ff6e}
+
+.shot{display:block;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;text-align:left}
+.phones{display:flex;justify-content:center;padding:18px 0 40px}
+.phone{width:210px;flex:none}
+.phone+.phone{margin-left:-32px}
+.bezel{display:block;padding:6px;border-radius:36px;background:#171a20;border:1px solid #2b303a;box-shadow:0 34px 60px -24px rgba(0,0,0,.8)}
+.bezel img{display:block;width:100%;height:auto;border-radius:30px}
+.p1{transform:rotate(-4deg)}
+.p2{transform:translateY(34px);position:relative;z-index:2}
+.p3{transform:rotate(4deg)}
+
+.browser{display:block;width:100%;margin-top:clamp(28px,4vw,40px);border-radius:14px;overflow:hidden;border:1px solid #2b303a;background:#171a20;box-shadow:0 40px 70px -30px rgba(0,0,0,.85)}
+.bar{display:flex;gap:7px;padding:12px 14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2f343e}
+.browser img{display:block;width:100%;height:auto}
+
+footer{border-top:1px solid var(--line);padding:clamp(56px,8vw,104px) 0 clamp(32px,4vw,48px)}
+footer h2{font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0 0 14px;color:var(--muted);font-weight:600;letter-spacing:-.02em}
+.mail{display:block;overflow-wrap:anywhere;font-weight:800;letter-spacing:-.04em;line-height:1.05;text-decoration:none;font-size:clamp(1.3rem,6.2vw,4rem)}
+.mail:hover{color:var(--lime)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #2a2f39;background:none;color:var(--text);font:500 .95rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--lime);color:var(--lime)}
+.fine{margin:clamp(40px,6vw,72px) 0 0;color:#8a909b;font-size:.9rem}
+
+dialog{padding:0;border:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+dialog::backdrop{background:rgba(3,4,6,.88)}
+dialog img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;border-radius:16px;cursor:zoom-out}
+
+@media (min-width:700px){.links a.nm{display:inline-flex}}
+@media (max-width:699px){.brand span.n{display:none}.links a{padding:0 12px}}
+@media (min-width:1000px){
+  .split.t{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .phone{width:clamp(172px,17.4vw,214px)}
+}
+@media (max-width:699px){
+  .phones{justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 18px;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .phones::-webkit-scrollbar{display:none}
+  .phone{width:min(62vw,236px);scroll-snap-align:center}
+  .phone+.phone{margin-left:0}
+  .p1,.p2,.p3{transform:none}
+  .p2{position:static}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Hilkiah Ahouansou, home"><span class="mark">HA</span><span class="n">Hilkiah Ahouansou</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="Hilkiah_Ahouansou_Resume.pdf" id="cv-link" target="_blank" rel="noopener" aria-label="Open my CV as a PDF in a new tab">CV <svg class="i"><use href="#ne"/></svg></a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    
+    <h1>Hi, I’m Hilkiah. <em>I build backends and Android apps.</em></h1>
+    <p class="lede">I’m a developer in Accra. I also test software for security holes and slow spots, which I did for a real estate platform before it launched.</p>
+  </section>
+
+  <section class="work wrap" id="projects" aria-label="Projects">
+    <article class="card">
+      <div class="split t">
+        <div>
+          <p class="kind">Android app · 2026</p>
+          <h2>Tele Cloud</h2>
+          <p>An Android app that backs up photos, videos and documents to a private Telegram channel when the phone is on a trusted Wi-Fi network. TDLib runs on the phone itself, so there’s no server in the middle and files up to 4 GB go straight to Telegram.</p>
+          <p style="margin-top:14px">It notices captive-portal Wi-Fi, slows down when Telegram rate-limits it, and skips files it has already uploaded by checking a fingerprint of each file’s metadata in Room.</p>
+          <ul class="tags" aria-label="Built with"><li>Kotlin</li><li>Jetpack Compose</li><li>TDLib</li><li>Room</li><li>WorkManager</li></ul>
+          <a class="btn" href="https://github.com/Kyle-Hilkiah" target="_blank" rel="noopener">View source on GitHub <svg class="i"><use href="#ne"/></svg></a>
+        </div>
+        <div class="phones" role="group" aria-label="Tele Cloud screenshots">
+          <button class="shot phone p1" data-zoom type="button" aria-label="Enlarge Tele Cloud home screen"><span class="bezel"><img src="assets/tele-cloud-home.jpg" width="720" height="1453" alt="Tele Cloud home screen showing sync progress at 13 percent, remaining, uploaded and failed counts, and the next files to upload" decoding="async"></span></button>
+          <button class="shot phone p2" data-zoom type="button" aria-label="Enlarge Tele Cloud setup screen"><span class="bezel"><img src="assets/tele-cloud-setup.jpg" width="720" height="1453" alt="Tele Cloud setup screen with trusted Wi-Fi, Telegram account and target channel steps, plus sync preferences" loading="lazy" decoding="async"></span></button>
+          <button class="shot phone p3" data-zoom type="button" aria-label="Enlarge Tele Cloud folders screen"><span class="bezel"><img src="assets/tele-cloud-folders.jpg" width="720" height="1453" alt="Tele Cloud folders screen with quick presets and a list of watched folders with toggles" loading="lazy" decoding="async"></span></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="kind">Web and mobile · 2024 to 2025</p>
+      <h2>ACity Gym</h2>
+      <p>A gym management system I built with two teammates. It handles members, trainers, equipment and membership plans. Members check in with a QR code in real time, look up their schedules, track their progress and get notifications.</p>
+      <p style="margin-top:14px">The web app is PHP, the mobile app is Java, and both use the same MySQL database.</p>
+      <ul class="tags" aria-label="Built with"><li>PHP</li><li>Java</li><li>MySQL</li></ul>
+      <a class="btn" href="https://github.com/Kyle-Hilkiah" target="_blank" rel="noopener">View source on GitHub <svg class="i"><use href="#ne"/></svg></a>
+      <button class="shot browser" data-zoom type="button" aria-label="Enlarge ACity Gym member dashboard">
+        <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="assets/acity-gym-dashboard.jpg" width="1400" height="681" alt="ACity Gym member dashboard with workout stats, membership status showing 20 days remaining, and a subscriptions table" loading="lazy" decoding="async">
+      </button>
+    </article>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <a class="mail" href="mailto:ahouansoujabez@gmail.com">ahouansoujabez@gmail.com</a>
+    <div class="actions">
+      <button class="chip" id="copy" type="button">Copy email</button>
+      <a class="chip" href="https://github.com/Kyle-Hilkiah" target="_blank" rel="noopener">GitHub <svg class="i"><use href="#ne"/></svg></a>
+      <a class="chip" href="https://www.linkedin.com/in/hilkiah-jabez-ahouansou/" target="_blank" rel="noopener">LinkedIn <svg class="i"><use href="#ne"/></svg></a>
+    </div>
+    <p class="fine">© 2026 Hilkiah Ahouansou</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Screenshot preview"><img alt=""></dialog>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(function(b){
+    b.addEventListener('click',function(){var i=b.querySelector('img');li.src=i.currentSrc||i.src;li.alt=i.alt;lb.showModal();});
+  });
+  lb.addEventListener('click',function(){lb.close();});
+
+
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy email';},1800);};
+    try{navigator.clipboard.writeText('ahouansoujabez@gmail.com').then(done,function(){});}catch(err){}
+  });
+})();
+</script>
+</body>
+</html>
