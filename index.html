@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hilkiah Ahouansou · Backend and mobile developer</title>
+<title>Hilkiah Ahouansou · Backend, web/mobile apps developer</title>
 <meta name="claude:search" content="Developer portfolio of Hilkiah Ahouansou, a backend and mobile developer in Accra, Ghana who also security-tests software. Dark page with a lime accent showing two projects, Tele Cloud (Android backup app) and ACity Gym (gym management system), using real screenshots. Also a CV link and contact email.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Backend and mobile developer in Accra, Ghana. APIs in FastAPI, Android apps in Kotlin, and security and load testing.">
@@ -51,14 +51,17 @@ h2{margin:0 0 16px;font-weight:800;letter-spacing:-.045em;line-height:1;font-siz
 .btn:hover{background:#e2ff6e}
 
 .shot{display:block;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;text-align:left}
-.phones{display:flex;justify-content:center;padding:18px 0 40px}
-.phone{width:210px;flex:none}
-.phone+.phone{margin-left:-32px}
-.bezel{display:block;padding:6px;border-radius:36px;background:#171a20;border:1px solid #2b303a;box-shadow:0 34px 60px -24px rgba(0,0,0,.8)}
-.bezel img{display:block;width:100%;height:auto;border-radius:30px}
-.p1{transform:rotate(-4deg)}
-.p2{transform:translateY(34px);position:relative;z-index:2}
-.p3{transform:rotate(4deg)}
+.split.t{grid-template-columns:minmax(0,1fr)}
+.phones{display:flex;justify-content:center;padding:16px 0 36px;isolation:isolate}
+.phone{width:min(25%,192px);flex:none}
+.phone+.phone{margin-left:max(-1.5%,-12px)}
+.bezel{display:block;padding:5px;border-radius:17% / 8.5%;background:#171a20;border:1px solid #2b303a;box-shadow:0 26px 48px -20px rgba(0,0,0,.8)}
+.bezel img{display:block;width:100%;height:auto;aspect-ratio:720/1453;object-fit:cover;border-radius:14% / 7%}
+.p1{transform:translateY(14px) rotate(-3.5deg);z-index:4}
+.p2{transform:rotate(-1deg);z-index:3}
+.p3{transform:rotate(1deg);z-index:2}
+.p4{transform:translateY(14px) rotate(3.5deg)}
+.phone:is(:hover,:focus-visible){z-index:5}
 
 .browser{display:block;width:100%;margin-top:clamp(28px,4vw,40px);border-radius:14px;overflow:hidden;border:1px solid #2b303a;background:#171a20;box-shadow:0 40px 70px -30px rgba(0,0,0,.85)}
 .bar{display:flex;gap:7px;padding:12px 14px}
@@ -82,15 +85,12 @@ dialog img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;b
 @media (max-width:699px){.brand span.n{display:none}.links a{padding:0 12px}}
 @media (min-width:1000px){
   .split.t{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .phone{width:clamp(172px,17.4vw,214px)}
 }
 @media (max-width:699px){
   .phones{justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 18px;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .phones::-webkit-scrollbar{display:none}
-  .phone{width:min(62vw,236px);scroll-snap-align:center}
+  .phone{width:min(62vw,236px);scroll-snap-align:center;transform:none}
   .phone+.phone{margin-left:0}
-  .p1,.p2,.p3{transform:none}
-  .p2{position:static}
   .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -113,8 +113,8 @@ dialog img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;b
 <main id="top">
   <section class="hero wrap">
     
-    <h1>Hi, I’m Hilkiah. <em>I build backends and Android apps.</em></h1>
-    <p class="lede">I’m a developer in Accra. I also test software for security holes and slow spots, which I did for a real estate platform before it launched.</p>
+    <h1>Hi, I’m Hilkiah. <em>I build backends, web and mobile apps.</em></h1>
+    <p class="lede">I'm a software developer in Accra. I build APIs, databases, and apps. I also run security and performance testing to make sure platforms lauch fast and safe.</p>
   </section>
 
   <section class="work wrap" id="projects" aria-label="Projects">
@@ -129,9 +129,10 @@ dialog img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;b
           <a class="btn" href="https://github.com/Kyle-Hilkiah" target="_blank" rel="noopener">View source on GitHub <svg class="i"><use href="#ne"/></svg></a>
         </div>
         <div class="phones" role="group" aria-label="Tele Cloud screenshots">
-          <button class="shot phone p1" data-zoom type="button" aria-label="Enlarge Tele Cloud home screen"><span class="bezel"><img src="assets/tele-cloud-home.jpg" width="720" height="1453" alt="Tele Cloud home screen showing sync progress at 13 percent, remaining, uploaded and failed counts, and the next files to upload" decoding="async"></span></button>
-          <button class="shot phone p2" data-zoom type="button" aria-label="Enlarge Tele Cloud setup screen"><span class="bezel"><img src="assets/tele-cloud-setup.jpg" width="720" height="1453" alt="Tele Cloud setup screen with trusted Wi-Fi, Telegram account and target channel steps, plus sync preferences" loading="lazy" decoding="async"></span></button>
-          <button class="shot phone p3" data-zoom type="button" aria-label="Enlarge Tele Cloud folders screen"><span class="bezel"><img src="assets/tele-cloud-folders.jpg" width="720" height="1453" alt="Tele Cloud folders screen with quick presets and a list of watched folders with toggles" loading="lazy" decoding="async"></span></button>
+          <button class="shot phone p1" data-zoom type="button" aria-label="Enlarge Tele Cloud Home screen"><span class="bezel"><img src="assets/tele-cloud-home.jpg" width="1080" height="2400" alt="Tele Cloud showing 6,131 files backed up with no pending or failed uploads" decoding="async"></span></button>
+          <button class="shot phone p2" data-zoom type="button" aria-label="Enlarge Tele Cloud Queue screen"><span class="bezel"><img src="assets/tele-cloud-queue.jpg" width="1080" height="2400" alt="Tele Cloud upload history with search, file details and saved status" loading="lazy" decoding="async"></span></button>
+          <button class="shot phone p3" data-zoom type="button" aria-label="Enlarge Tele Cloud Folders screen"><span class="bezel"><img src="assets/tele-cloud-folders.jpg" width="1080" height="2400" alt="Tele Cloud showing 11 active folders and switches for automatic backup" loading="lazy" decoding="async"></span></button>
+          <button class="shot phone p4" data-zoom type="button" aria-label="Enlarge Tele Cloud Setup screen"><span class="bezel"><img src="assets/tele-cloud-setup.jpg" width="1080" height="2400" alt="Tele Cloud settings for trusted Wi-Fi, Telegram destination and backup preferences" loading="lazy" decoding="async"></span></button>
         </div>
       </div>
     </article>
